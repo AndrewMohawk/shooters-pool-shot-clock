@@ -1,0 +1,15 @@
+.DS_Store
+*.log
+*.ipa
+*.keystore
+*.jks
+*.p12
+*.mobileprovision
+**/local.properties
+**/node_modules/
+**/.gradle/
+**/build/
+**/dist/
+**/DerivedData/
+**/Pods/
+**/xcuserdata/

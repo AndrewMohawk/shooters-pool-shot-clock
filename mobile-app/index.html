@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#07100d" />
+    <title>Shooters Pool Shot Clock</title>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <img class="group-logo" src="/brand/shooters-full-logo.png" alt="SHOOTERS" />
+        <div class="app-name"><strong>SHOOTERS</strong><span>Pool Shot Clock</span></div>
+        <button class="connection-button" id="connectButton" type="button" aria-label="Connect to clock">
+          <span class="connection-dot" aria-hidden="true"></span>
+          <span id="connectLabel">Connect</span>
+        </button>
+      </header>
+
+      <section class="clock-panel" id="scoreboard" aria-label="Clock status">
+        <article class="timer shot-timer">
+          <div class="timer-heading"><span>Shot clock</span><span id="shotState">Ready</span></div>
+          <strong class="timer-digits" id="shotDigits">30</strong>
+          <img class="timer-mark" src="/brand/shooters-8-ball.svg" alt="" aria-hidden="true" />
+        </article>
+
+        <article class="timer game-timer">
+          <div class="timer-heading"><span>Game time</span><span id="gameState">Idle</span></div>
+          <strong class="timer-digits" id="gameDigits">00:00</strong>
+        </article>
+
+        <button class="primary-action requires-connection" id="shotButton" type="button" disabled>
+          <span>Next shot</span><span aria-hidden="true">→</span>
+        </button>
+
+        <div class="secondary-actions">
+          <button class="control-button requires-connection" id="pauseButton" type="button" disabled><span id="pauseLabel">Play / pause</span></button>
+          <button class="control-button requires-connection" id="sleepButton" type="button" disabled><span id="sleepLabel">Displays off</span></button>
+          <button class="control-button danger requires-connection" id="resetButton" type="button" disabled><span>Reset game</span></button>
+        </div>
+      </section>
+
+      <section class="status-card" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <div><strong id="statusTitle">Connecting…</strong><p id="statusMessage">Looking for the clock.</p></div>
+      </section>
+
+      <section class="history-panel" aria-labelledby="historyTitle">
+        <header class="history-heading">
+          <div><span>Game history</span><h2 id="historyTitle">Average over time</h2></div>
+          <small id="historySync">Clock offline</small>
+        </header>
+        <div class="history-stats">
+          <article class="history-stat primary-stat"><span>Average game</span><strong id="historyAverage">--:--</strong></article>
+          <article class="history-stat"><span>Games recorded</span><strong id="historyCount">0</strong></article>
+          <article class="history-stat"><span>Last game</span><strong id="historyLast">--:--</strong></article>
+        </div>
+        <div class="recent-games">
+          <span>Recent games</span>
+          <ol id="recentGames" class="empty"><li>No completed games yet</li></ol>
+        </div>
+        <p id="historySummary">Reset a completed game to add its time.</p>
+      </section>
+
+      <details class="settings-panel">
+        <summary>
+          <span>Settings</span>
+          <span class="settings-state"><span id="saveState">Not connected</span><i aria-hidden="true"></i></span>
+        </summary>
+
+        <div class="settings-content">
+          <div class="settings-grid">
+            <div class="welcome-settings">
+              <label class="field">
+                <span><b>Welcome message</b><small id="welcomeCount">16 / 24</small></span>
+                <input id="welcomeText" type="text" maxlength="24" value="WELCOME SHOOTERS"
+                  autocapitalize="characters" autocorrect="off" spellcheck="false" autocomplete="off"
+                  aria-describedby="welcomeHint" />
+              </label>
+              <small id="welcomeHint">Letters, numbers, spaces and hyphens</small>
+              <div class="welcome-monitor">
+                <div class="clock-preview" role="img" aria-label="Welcome animation and scrolling message preview">
+                  <canvas id="animationPreview" width="144" height="112"></canvas>
+                  <canvas id="welcomePreview" width="288" height="112"></canvas>
+                </div>
+                <div class="welcome-controls">
+                  <label class="field" id="animationField">
+                    <span><b>Idle animation</b></span>
+                    <select id="animation">
+                      <option value="6" selected>Random</option>
+                      <option value="0">Mirror chase</option>
+                      <option value="1">Orbit</option>
+                      <option value="2">Bounce</option>
+                      <option value="3">Fill &amp; drain</option>
+                      <option value="4">Show shot time</option>
+                      <option value="5">Blank</option>
+                    </select>
+                  </label>
+                  <label class="slider-field">
+                    <span><b>Scroll speed</b><output id="scrollRate"></output></span>
+                    <input id="scrollSpeed" type="range" min="100" max="500" step="10" value="410" />
+                    <span class="speed-ends"><small>Slow</small><small>Fast</small></span>
+                  </label>
+                </div>
+              </div>
+              <small id="randomHint">Random cycles through the four moving effects every 4 seconds.</small>
+            </div>
+            <label class="field">
+              <span><b>Shot time</b><small>5–99 seconds</small></span>
+              <span class="number-control"><input id="duration" type="number" inputmode="numeric" min="5" max="99" value="30" /><i>sec</i></span>
+            </label>
+            <label class="field">
+              <span><b>Auto sleep</b><small>When idle</small></span>
+              <select id="autoSleep"><option value="0">Off</option><option value="5">5 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">1 hour</option></select>
+            </label>
+            <label class="slider-field">
+              <span><b>Shot brightness</b><output id="shotBrightnessValue">100%</output></span>
+              <input id="shotBrightness" type="range" min="10" max="100" step="5" value="100" />
+            </label>
+            <label class="slider-field">
+              <span><b>Game brightness</b><output id="gameBrightnessValue">14 / 15</output></span>
+              <input id="gameBrightness" type="range" min="0" max="15" step="1" value="14" />
+            </label>
+            <label class="toggle-row">
+              <span><b>Flash at zero</b><small>Flash the shot display</small></span>
+              <span class="switch"><input id="expiryFlash" type="checkbox" checked /><i></i></span>
+            </label>
+            <label class="toggle-row">
+              <span><b>Flash on reset</b><small>Confirm a full reset</small></span>
+              <span class="switch"><input id="resetFlash" type="checkbox" checked /><i></i></span>
+            </label>
+          </div>
+          <button class="save-button requires-connection" id="saveButton" type="button" disabled><span>Save settings</span></button>
+        </div>
+      </details>
+      <details class="privacy">
+        <summary>Privacy policy</summary>
+        <h2>Shooters Pool Shot Clock</h2>
+        <p>Andrew MacPherson · December 18, 2026</p>
+        <p>The app uses Bluetooth to find a nearby Shooters clock, send commands and settings, and read timers and game history. It does not send this information to the developer, advertisers or analytics services. No account is required.</p>
+        <p>On Android 11 and earlier, Android requires location permission to scan for Bluetooth devices. The app does not use scan results to determine your location. On newer Android versions, the app requests Nearby Devices access.</p>
+        <p>Your phone remembers the last clock’s name and Bluetooth identifier for reconnection. Clear app storage or remove the app to delete the local copy. You can revoke Bluetooth permissions in your phone’s settings.</p>
+        <p>The clock stores its settings, welcome message and game history separately. Other phones connected to the clock can read them. Removing the app leaves this information on the clock. Avoid putting private information in the welcome message.</p>
+        <p>For privacy questions or help clearing the clock, contact shootersclock@andrewmohawk.com.</p>
+      </details>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

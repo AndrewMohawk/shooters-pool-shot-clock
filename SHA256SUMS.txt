@@ -1,0 +1,2 @@
+60a919bea2b542ab5bdb5db7fb636d440b31d74ab7b96c1ce60b8a31bf89b16d  downloads/Shooters-Pool-Shot-Clock-1.3-debug.apk
+32d137631440efcafed8447af9d20eb0f4b856922225b0245d9ff6de45cc511f  hardware/Shooters-Complete-30mm-ThroughHole-X1C.3mf

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Shooters Pool Shot Clock</string>
+    <string name="title_activity_main">Shooters Pool Shot Clock</string>
+    <string name="package_name">com.shooters.clock</string>
+    <string name="custom_url_scheme">com.shooters.clock</string>
+</resources>
